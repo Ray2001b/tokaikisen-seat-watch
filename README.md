@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 東海汽船 空席確認Webアプリ
+
+東海汽船の公開空席照会情報を、自分用の監視条件に絞って一覧表示するWebアプリです。予約操作や自動購入は行いません。
+
+## 初期条件
+
+- 東京 → 大島
+- 2026-08-07 から 2026-08-10
+- 船種は全て
+
+初回起動時に SQLite の `conditions` テーブルへ上記条件を自動登録します。
 
 ## Getting Started
 
-First, run the development server:
+WSL の `/home/ray/codex/tokaikisen-seat-watch` で実行します。
 
 ```bash
+nvm use
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで [http://localhost:3000](http://localhost:3000) を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev`: 開発サーバー起動
+- `npm run build`: 本番ビルド
+- `npm run lint`: ESLint
+- `npm test`: Vitest
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+`.env.example` を参考に環境変数を設定できます。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `DATABASE_PATH`: SQLite DB の保存先
+- `TOKAIKISEN_API_BASE_URL`: 空席照会APIのベースURL
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 仕様書
 
-## Deploy on Vercel
+簡易仕様は `docs/SPEC.md` を参照してください。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 注意
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+公式サイトへの負荷を避けるため、短時間に過度な再読み込みをしない運用を前提にしています。
